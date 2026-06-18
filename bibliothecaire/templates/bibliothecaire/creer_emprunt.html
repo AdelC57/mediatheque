@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Créer un emprunt</title>
+</head>
+<body>
+    <h1>Créer un emprunt</h1>
+
+    {% if erreur %}
+        <p style="color: red;">{{ erreur }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="{% url 'liste_membres' %}">Retour à la liste des membres</a>
+
+</body>
+</html>

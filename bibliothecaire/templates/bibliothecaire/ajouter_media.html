@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajouter {{ type_media }}</title>
+</head>
+<body>
+    <h1>Ajouter un {{ type_media }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="{% url 'liste_medias' %}">Retour à la liste des médias</a>
+
+</body>
+</html>

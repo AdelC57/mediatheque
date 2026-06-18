@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Créer un membre</title>
+</head>
+<body>
+    <h1>Créer un membre</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="{% url 'liste_medias' %}">Retour à la liste des médias</a>
+
+</body>
+</html>

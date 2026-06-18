@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des membres</title>
+</head>
+<body>
+    <h1>Liste des membres</h1>
+
+    <a href="{% url 'creer_membre' %}">Ajouter un membre</a>
+
+    <ul>
+        {% for membre in membres %}
+    <li>
+        {{ membre.nom }} {{ membre.prenom }}
+        <a href="{% url 'modifier_membre' membre.id %}">Modifier</a> <a href="{% url 'supprimer_membre' membre.id %}">Supprimer</a>
+    </li>
+        {% empty %}
+    <li>Aucun membre</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

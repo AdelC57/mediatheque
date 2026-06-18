@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des emprunts</title>
+</head>
+<body>
+    <h1>Emprunts en cours</h1>
+
+    <ul>
+        {% for emprunt in emprunts %}
+            <li>
+                {{ emprunt.membre.nom }} - {{ emprunt.media_nom }}
+                (à rendre le {{ emprunt.date_retour }})
+                <a href="{% url 'rentrer_emprunt' emprunt.id %}">Rendre</a>
+            </li>
+        {% empty %}
+            <li>Aucun emprunt en cours</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'creer_emprunt' %}">Nouvel emprunt</a>
+
+</body>
+</html>
